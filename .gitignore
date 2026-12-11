@@ -10,3 +10,6 @@ __pycache__/
 cdk.out/
 .aws/
 **/credentials
+
+.pytest_cache/
+.hypothesis/

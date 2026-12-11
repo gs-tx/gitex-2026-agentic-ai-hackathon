@@ -1,0 +1,312 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add Omar Khalil to the citizens table": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147269
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982156985
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982344028
+      }
+    ],
+    "1.2 Add the new business licence service to the services table": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147355
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982159277
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982344652
+      }
+    ],
+    "2.1 Create `AgentCoreProject/lambda_functions/govease/clerk.py` with date, expiry and licence status functions": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147414
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982162592
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982345225
+      }
+    ],
+    "2.2 Add mismatch detection and the blocking check": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147470
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982351617
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982370268
+      }
+    ],
+    "2.3 Add `build_plan`": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147556
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982378292
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982405337
+      }
+    ],
+    "2.9 Write the Omar example test": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147610
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982412150
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982519535
+      }
+    ],
+    "3. Checkpoint: run the clerk tests": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147654
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982524840
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982552972
+      }
+    ],
+    "4.1 Add `get_citizen`, `check_documents` and `build_plan` to `handler.py`": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147696
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982418291
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982519999
+      }
+    ],
+    "4.2 Add the submission guard to `submit_application`": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147741
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982527489
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982553669
+      }
+    ],
+    "4.3 Update `tool_specs/govease.json`": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147789
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982530817
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982554078
+      }
+    ],
+    "5.1 Update `build_content` in `main.py`": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147832
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982559835
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982581479
+      }
+    ],
+    "5.2 Extend `SYSTEM_PROMPT` with the clerk procedure": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147885
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982585312
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982606614
+      }
+    ],
+    "6. Checkpoint: review the code before deploying": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147930
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982612241
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982943679
+      }
+    ],
+    "7.1 Update the tool Lambda": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982147977
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982949424
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982986432
+      }
+    ],
+    "7.2 Deploy the agent": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982148024
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982989380
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796983727561
+      }
+    ],
+    "7.3 Run the Omar example live": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982148072
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796983732524
+      },
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796983844349
+      }
+    ],
+    "1. Add the data for the Omar example": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982344706
+      }
+    ],
+    "2. Build the pure clerk logic": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982519581
+      }
+    ],
+    "4. Add the Lambda tools": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982554135
+      }
+    ],
+    "5. Update the agent": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796982606678
+      }
+    ],
+    "7. Deploy and try the Omar example": [
+      {
+        "executionId": "2b64a101-a92f-4193-ab89-8ec435c2cbe8",
+        "chatSessionId": "sess_9e7a92de-5f9d-442a-b08b-d5dde34dd12a",
+        "timestamp": 1796983844431
+      }
+    ]
+  }
+}
