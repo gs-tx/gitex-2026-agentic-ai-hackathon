@@ -1,22 +1,17 @@
 """
 Bilingual (English / Arabic), right-to-left aware chat interface for a
 Future Vision hackathon agent. Participants point it at their deployed
-AgentCore Runtime and sign in with Amazon Cognito.
+AgentCore Runtime. There is no login for now: pick a language, pick a
+citizen in the sidebar, and start chatting.
 
-Configuration comes from web_config.json (written by the commands on the
-"Add a Web UI" page) or from environment variables:
-    COGNITO_WEB_CLIENT_ID  public app client (no secret, USER_PASSWORD_AUTH)
+Configuration comes from web_config.json or an environment variable:
     AGENT_RUNTIME_ARN      ARN of your deployed AgentCore Runtime
 
-Security model:
-- Sign-in is required. The app verifies the Cognito access token with
-  GetUser before every agent call and fails closed if it is missing,
-  expired, or the configuration is incomplete.
-- The verified Cognito user id (sub) is sent as actor_id, so memory is
-  scoped per user.
-- The person you act as is chosen from the citizens table after sign-in and sent as
-  citizen_id. Documents are ticked from the samples/ folder of the documents bucket or
-  uploaded to uploads/. Table and bucket names are read from SSM under /app/workshop/govease/.
+Notes:
+- Each browser session gets an anonymous actor_id, so memory is scoped per session.
+- The citizen is chosen in the sidebar and sent as citizen_id. Documents are ticked from
+  the samples/ folder of the documents bucket or uploaded to uploads/. Table and bucket
+  names are read from SSM under /app/workshop/govease/.
 - The agent is called with your local AWS credentials (SigV4), so keep the
   app on your own machine: bind it to 127.0.0.1 as shown below.
 
@@ -39,14 +34,7 @@ STRINGS = {
         "title": "Future Vision Assistant",
         "welcome": "Hello. How can I help you today?",
         "input": "Type your message",
-        "signin": "Sign in",
-        "email": "Email",
-        "password": "Password",
-        "new_password": "Choose a new password",
-        "set_password": "Set password",
-        "logout": "Sign out",
         "config_missing": "The web interface is not configured. Create web_config.json as described on the Add a Web UI page.",
-        "session_expired": "Your session has expired. Sign in again.",
         "who": "Who are you?",
         "who_prompt": "Choose a person",
         "who_needed": "Choose who you are in the sidebar to start chatting.",
@@ -79,14 +67,7 @@ STRINGS = {
         "title": "مساعد المستقبل",
         "welcome": "مرحبا. كيف يمكنني مساعدتك اليوم؟",
         "input": "اكتب رسالتك",
-        "signin": "تسجيل الدخول",
-        "email": "البريد الإلكتروني",
-        "password": "كلمة المرور",
-        "new_password": "اختر كلمة مرور جديدة",
-        "set_password": "تعيين كلمة المرور",
-        "logout": "تسجيل الخروج",
         "config_missing": "واجهة الويب غير مهيأة. أنشئ الملف web_config.json كما هو موضح في صفحة إضافة واجهة ويب.",
-        "session_expired": "انتهت صلاحية الجلسة. سجّل الدخول مرة أخرى.",
         "who": "من أنت؟",
         "who_prompt": "اختر شخصاً",
         "who_needed": "اختر هويتك من الشريط الجانبي لبدء المحادثة.",
@@ -119,13 +100,12 @@ STRINGS = {
 
 
 def load_config() -> dict:
-    """Load the web client id and runtime ARN from web_config.json or the environment."""
+    """Load the runtime ARN from web_config.json or the environment."""
     config = {}
     path = os.environ.get("WEB_CONFIG", "web_config.json")
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as handle:
             config = json.load(handle)
-    config["client_id"] = config.get("client_id") or os.environ.get("COGNITO_WEB_CLIENT_ID", "")
     config["runtime_arn"] = config.get("runtime_arn") or os.environ.get("AGENT_RUNTIME_ARN", "")
     return config
 
@@ -137,73 +117,6 @@ def apply_direction(lang: str) -> None:
             "<style>.stApp { direction: rtl; text-align: right; }</style>",
             unsafe_allow_html=True,
         )
-
-
-def cognito():
-    return boto3.client("cognito-idp", region_name=REGION)
-
-
-def verified_user(access_token: str):
-    """Return the Cognito user id (sub) for a valid access token, or None.
-
-    GetUser is validated by Cognito itself, so an expired, revoked, or forged
-    token is rejected here rather than trusted.
-    """
-    if not access_token:
-        return None
-    try:
-        user = cognito().get_user(AccessToken=access_token)
-    except Exception:  # noqa: BLE001 - any failure means "not signed in"
-        return None
-    attributes = {a["Name"]: a["Value"] for a in user.get("UserAttributes", [])}
-    return attributes.get("sub")
-
-
-def finish_sign_in(result: dict) -> bool:
-    """Store the tokens only after Cognito has verified them."""
-    access_token = (result or {}).get("AccessToken")
-    sub = verified_user(access_token)
-    if not sub:
-        return False
-    st.session_state["access_token"] = access_token
-    st.session_state["actor_id"] = sub
-    st.session_state["session_id"] = str(uuid.uuid4())
-    st.session_state.pop("challenge", None)
-    return True
-
-
-def sign_in(config: dict, email: str, password: str) -> bool:
-    try:
-        resp = cognito().initiate_auth(
-            ClientId=config["client_id"],
-            AuthFlow="USER_PASSWORD_AUTH",
-            AuthParameters={"USERNAME": email, "PASSWORD": password},
-        )
-    except Exception as exc:  # noqa: BLE001
-        st.error(str(exc))
-        return False
-    if resp.get("ChallengeName") == "NEW_PASSWORD_REQUIRED":
-        st.session_state["challenge"] = {"session": resp["Session"], "username": email}
-        return False
-    return finish_sign_in(resp.get("AuthenticationResult"))
-
-
-def complete_new_password(config: dict, new_password: str) -> bool:
-    challenge = st.session_state.get("challenge", {})
-    try:
-        resp = cognito().respond_to_auth_challenge(
-            ClientId=config["client_id"],
-            ChallengeName="NEW_PASSWORD_REQUIRED",
-            Session=challenge.get("session", ""),
-            ChallengeResponses={
-                "USERNAME": challenge.get("username", ""),
-                "NEW_PASSWORD": new_password,
-            },
-        )
-    except Exception as exc:  # noqa: BLE001
-        st.error(str(exc))
-        return False
-    return finish_sign_in(resp.get("AuthenticationResult"))
 
 
 def ssm_value(name: str) -> str:
@@ -234,13 +147,15 @@ def upload_documents(files) -> list[str]:
                 Bucket=ssm_value("documents-bucket"), Key=key, Body=f.getvalue())
             done[marker] = key
     return [done[f"{f.name}:{f.size}"] for f in files]
-def invoke_agent(config: dict, prompt: str, citizen_id: str, document_keys: list[str]) -> dict:
+def invoke_agent(config: dict, prompt: str, citizen_id: str, document_keys: list[str],
+                 language: str) -> dict:
     """Invoke the deployed AgentCore Runtime. Returns {"reply": text, "plan": dict or None}."""
     client = boto3.client("bedrock-agentcore", region_name=REGION)
     payload = json.dumps({
         "prompt": prompt,
-        "actor_id": st.session_state["actor_id"],  # verified login: scopes memory
+        "actor_id": st.session_state["actor_id"],  # anonymous per-session id: scopes memory
         "citizen_id": citizen_id,                  # chosen person: whose record to check
+        "language": language,                      # page language: the reply follows it
         "document_keys": document_keys,
         "session_id": st.session_state["session_id"],
     }).encode("utf-8")
@@ -296,21 +211,6 @@ def pick_documents(text: dict) -> list[str]:
     files = st.sidebar.file_uploader(text["docs_upload"], key="doc_upload", type=["pdf", "png", "jpg", "jpeg"],
                                      accept_multiple_files=True)
     return keys + upload_documents(files)
-def sign_in_form(config: dict, text: dict) -> None:
-    st.subheader(text["signin"])
-    if "challenge" in st.session_state:
-        new_password = st.text_input(text["new_password"], type="password")
-        if st.button(text["set_password"]) and new_password:
-            if complete_new_password(config, new_password):
-                st.rerun()
-        return
-    email = st.text_input(text["email"])
-    password = st.text_input(text["password"], type="password")
-    if st.button(text["signin"]) and email and password:
-        if sign_in(config, email, password) or "challenge" in st.session_state:
-            st.rerun()
-
-
 def main() -> None:
     config = load_config()
     lang = st.sidebar.selectbox("Language / اللغة", ["en", "ar"], index=0)
@@ -319,18 +219,13 @@ def main() -> None:
 
     st.title(text["title"])
 
-    # Fail closed: without a configured client and runtime, nothing is reachable.
-    if not config["client_id"] or not config["runtime_arn"]:
+    if not config["runtime_arn"]:
         st.error(text["config_missing"])
         return
 
-    if not st.session_state.get("access_token"):
-        sign_in_form(config, text)
-        return
-
-    if st.sidebar.button(text["logout"]):
-        st.session_state.clear()
-        st.rerun()
+    # No login for now: an anonymous id per browser session scopes memory and uploads.
+    st.session_state.setdefault("actor_id", f"anon-{uuid.uuid4().hex[:12]}")
+    st.session_state.setdefault("session_id", str(uuid.uuid4()))
 
     citizen_id = pick_citizen(text)
     if not citizen_id:
@@ -348,18 +243,13 @@ def main() -> None:
                 render_plan(entry["plan"], text)
     prompt = st.chat_input(text["input"])
     if prompt:
-        # Re-verify the token on every call, so an expired session cannot reach the agent.
-        if verified_user(st.session_state.get("access_token")) != st.session_state.get("actor_id"):
-            st.session_state.clear()
-            st.warning(text["session_expired"])
-            return
         sent = {"role": "user", "text": prompt, "docs": [os.path.basename(k) for k in document_keys]}
         st.session_state["history"].append(sent)
         with st.chat_message("user"):
             st.write(prompt)
             if sent["docs"]:
                 st.caption(f"{text['docs_sent']}: " + ", ".join(sent["docs"]))
-        result = invoke_agent(config, prompt, citizen_id, document_keys)
+        result = invoke_agent(config, prompt, citizen_id, document_keys, lang)
         st.session_state["history"].append(
             {"role": "assistant", "text": result["reply"], "plan": result.get("plan")})
         with st.chat_message("assistant"):
